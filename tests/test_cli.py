@@ -85,3 +85,16 @@ def test_not_a_pdf_is_reported(tmp_path, capsys):
 def test_detect_names_the_bank(capsys):
     assert main(["detect", str(LAYOUTS / "first.pdf")]) == 0
     assert "\tfirst\t第一銀行" in capsys.readouterr().out
+
+
+def test_parser_modules_import_without_the_pdf_api():
+    # Embedders may ship twbill.banks without twbill.api and twbill.pdf.
+    import subprocess
+    import sys
+
+    code = (
+        "import sys; sys.modules['twbill.api'] = None; sys.modules['twbill.pdf'] = None\n"
+        "import twbill.banks.registry, twbill.models, twbill.core, twbill.ocr_flow\n"
+        "assert twbill.__version__"
+    )
+    subprocess.run([sys.executable, "-c", code], check=True)
