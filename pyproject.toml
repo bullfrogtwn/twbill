@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twbill"
+dynamic = ["version"]
+description = "Parsers and CLI for Taiwanese credit card statement PDFs (國泰、中信、星展、玉山、第一、滙豐、台新、聯邦)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = [
+  "PyMuPDF>=1.24",
+  "onnxruntime>=1.18",
+  "numpy>=1.26",
+]
+keywords = ["taiwan", "credit card", "statement", "pdf", "parser", "信用卡帳單"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Chinese (Traditional)",
+  "Topic :: Office/Business :: Financial",
+]
+
+[project.urls]
+Source = "https://github.com/bullfrogtwn/twbill"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+twbill = "twbill.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "twbill.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+twbill = ["redaction_rules.tsv", "ocr_models/*.ort", "ocr_models/dict.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long documentation lines in the OCR modules, and user-facing Chinese messages.
+"src/twbill/ppocr.py" = ["E501"]
+"src/twbill/ocr_engine.py" = ["E501"]
+"src/twbill/ocr_flow.py" = ["E501"]
+"src/twbill/errors.py" = ["E501"]

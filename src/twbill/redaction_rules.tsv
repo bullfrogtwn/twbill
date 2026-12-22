@@ -1,0 +1,6 @@
+bearer	(?i)(bearer\s+)[^\s,;"']+	1	[已遮蔽]
+credential	(?i)(["']?(?:access[_-]?token|refresh[_-]?token|id[_-]?token|server[_-]?auth[_-]?code|auth(?:orization)?[_-]?code|authorization|password|client[_-]?secret|pdf[_-]?password)["']?\s*[:=]\s*)(\[已遮蔽\]|"(?:\\.|[^"])*"|'[^']*'|[^\s,;&}\]]+)	1	[已遮蔽]
+query	(?i)([?&](?:code|access_token|refresh_token|id_token|client_secret)=)[^&\s]+	1	[已遮蔽]
+token	\bya29\.[A-Za-z0-9_.-]+|\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+	0	[已遮蔽]
+email	[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}	0	[帳號已遮蔽]
+card	(?<!\d)(?:\d{13,19}|\d{4}(?:[ -]\d{4}){2,3}(?:[ -]\d{1,3})?|\d{4}[ -]\d{6}[ -]\d{4,5})(?!\d)	0	[REDACTED]

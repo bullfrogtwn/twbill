@@ -1,0 +1,19 @@
+twbill
+Copyright 2026 bullfrogtwn and the twbill contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It was extracted from BillBot (https://github.com/bullfrogtwn/billbot).
+
+Bundled third-party material
+----------------------------
+src/twbill/ocr_models/det.ort, rec.ort and dict.txt are PP-OCRv5 text detection
+and recognition models from PaddleOCR (https://github.com/PaddlePaddle/PaddleOCR),
+Copyright PaddlePaddle Authors, licensed under the Apache License, Version 2.0,
+converted to ONNX Runtime format.
+
+Runtime dependencies (not bundled)
+----------------------------------
+PyMuPDF is licensed under the GNU AGPL v3.0 (or a commercial license from Artifex).
+Distributing software that combines twbill with PyMuPDF must comply with that license.
+onnxruntime (MIT) and NumPy (BSD-3-Clause) are also required at run time.
